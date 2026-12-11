@@ -17,4 +17,16 @@ public class BulletScript : MonoBehaviour
     {
         transform.position += bulletSpeed * transform.forward * Time.deltaTime;
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        print("I Hurt You");
+        Health posssibleVictim = collision.transform.GetComponent<Health>();
+        if (posssibleVictim)
+        {
+            posssibleVictim.takeDamage(25);    
+        }
+
+    }
+
 }
